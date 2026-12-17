@@ -21,7 +21,7 @@ Some preliminary sprite stuff can be found in the 'odin-sprite-test' dir
 - [x] a grid of bricks are drawn
 - [x] a brick reflects the ball exactly
 - [x] bricks use a colour per line
-- [ ] the ball 'dies' when it hits the bottom of the window
-- [ ] ball 'respawns' on the paddle for launching
-- [ ] lives are displayed
-- [ ] GAME OVER when lives run out
+- [x] the ball 'dies' when it hits the bottom of the window
+- [x] ball 'respawns' on the paddle for launching
+- [x] lives are displayed
+- [x] GAME OVER when lives run out
