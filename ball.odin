@@ -30,7 +30,7 @@ init_ball :: proc() -> Ball {
 }
 
 // ball is drawn from centre, so we can calculate collision from pos w/o offsets
-update_ball :: proc(g: Game, b: ^Ball, dt: f32) {
+update_ball :: proc(g: ^Game, b: ^Ball, dt: f32) {
 	b.prev_pos = b.pos
 
 	if rl.IsKeyPressed(.SPACE) do b.launched = true
@@ -46,7 +46,13 @@ update_ball :: proc(g: Game, b: ^Ball, dt: f32) {
 	new_pos := b.pos + b.vel * dt
 
 	// check game boundary collision, reflecting exactly
-	if new_pos.y < 0 || new_pos.y > f32(g.game_size.y) {
+	if new_pos.y > f32(g.game_size.y) { // death on floor collision
+		b.launched = false
+		g.lives -= 1
+		return
+	}
+
+	if new_pos.y < 0 {
 		b.vel.y *= -1
 		return
 	}

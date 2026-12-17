@@ -10,6 +10,8 @@ Game :: struct {
 	paddle:         Paddle,
 	ball:           Ball,
 	bricks:         [dynamic]Brick,
+	lives: i32,
+	interface: Interface
 }
 
 main :: proc() {
@@ -19,10 +21,12 @@ main :: proc() {
 		display_size   = {800, 500},
 		game_size      = {800, 500},
 		background_col = rl.BROWN,
+		lives = 2
 	}
 	g.paddle = init_paddle(g)
 	g.ball = init_ball()
 	g.bricks = init_brick_grid(g)
+	g.interface = init_interface(g)
 
 	//TODO We do not get aspect ratio resizing for free. Come back to this.
 	// rl.SetConfigFlags({rl.ConfigFlag.WINDOW_RESIZABLE}) // a 'bitset literal'
@@ -38,14 +42,18 @@ main :: proc() {
 		rl.ClearBackground(g.background_col)
 
 		// === UPDATES ===
-		update_paddle(&g, dt)
-		update_ball(g, &g.ball, dt)
-		update_bricks(&g)
+		if g.lives >= 0 {
+			update_paddle(&g, dt)
+			update_ball(&g, &g.ball, dt)
+			update_bricks(&g)
+		}
+		update_interface(&g)
 
 		// === DRAWS ===
 		draw_paddle(g.paddle, dt)
 		draw_ball(g.ball)
 		draw_bricks(g)
+		draw_interface(g)
 
 		rl.EndDrawing()
 	}
